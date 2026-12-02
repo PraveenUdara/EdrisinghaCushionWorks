@@ -1,0 +1,218 @@
+.branches {
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.branches-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a0e00 0%, #2d1a00 40%, #1a1a1a 100%);
+  z-index: 0;
+}
+
+.branches-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 50%, rgba(139,105,20,0.2) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 50%, rgba(212,175,55,0.1) 0%, transparent 55%);
+}
+
+.branches-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.branches-header .section-subtitle {
+  margin: 0 auto;
+}
+
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.branch-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  transition: all 0.35s ease;
+}
+
+.branch-card:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(212,175,55,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.branch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.branch-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.branch-icon i {
+  color: var(--white);
+  font-size: 1.2rem;
+}
+
+.branch-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+.branch-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--white);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.branch-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.branch-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.branch-detail i {
+  color: var(--accent);
+  font-size: 0.85rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 14px;
+}
+
+.branch-detail span,
+.branch-detail a {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.branch-detail a:hover {
+  color: var(--accent);
+}
+
+.branch-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Map embed */
+.branch-map {
+  width: 100%;
+  height: 220px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.branch-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.branch-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.branch-btn.directions {
+  background: rgba(212,175,55,0.15);
+  color: var(--accent);
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+.branch-btn.directions:hover {
+  background: var(--accent);
+  color: #1a0e00;
+  transform: translateY(-1px);
+}
+
+.branch-btn.whatsapp {
+  background: #25D366;
+  color: white;
+}
+
+.branch-btn.whatsapp:hover {
+  background: #1ebe5d;
+  transform: translateY(-1px);
+}
+
+.branch-btn.call {
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.branch-btn.call:hover {
+  background: rgba(255,255,255,0.18);
+  color: white;
+}
+
+@media (max-width: 1100px) {
+  .branches-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .branches {
+    padding: 70px 0;
+  }
+
+  .branches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-map {
+    height: 180px;
+  }
+}
